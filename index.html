@@ -12,6 +12,7 @@
         
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-transform: uppercase;
             margin: 0;
             min-height: 100vh;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
@@ -507,7 +508,48 @@
 (function() {
     const datosExcel = [
         ["MARCA", "IIT", "AUTOMATIZACION", "ALARMA PRIORITARIA PANEL", "SENSOR TERMICO ACTIVADO", "1 Identificación de la novedad por parte de la central de operaciones<br>2 la central de operaciones informa al anfitrión de la plaza para validar la novedad al interior de la marca<br>3 activar protocolo de emergencia en caso de incendio<br>4 Cerrar la novedad y normalizar el equipo/reiniciar el panel (Central de operaciones o coordinador de automatización)<br>5 Si no puede normalizar el equipo reportar al contratista encargado para que pueda brindar solución (IFD)."],
-        ["MARCA", "IIT", "AUTOMATIZACION", "ALARMA PRIORITARIA PANEL", "SENSOR DE HUMO ACTIVADO", "1 Identificación de la novedad por parte de la central de operaciones<br>2 la central de operaciones informa al anfitrión de la plaza para validar la novedad al interior de la marca<br>3 activar protocolo de emergencia en caso de incendio, en caso de falsa alarma, omitir este punto<br>4 Cerrar la novedad y normalizar el equipo/reiniciar el panel (Central de operaciones o coordinador de automatización)<br>5 Si no puede normalizar el equipo reportar al contratista encargado para que pueda brindar solución (IFD)."]
+        ["MARCA", "IIT", "AUTOMATIZACION", "ALARMA PRIORITARIA PANEL", "SENSOR DE HUMO ACTIVADO", "1 Identificación de la novedad por parte de la central de operaciones<br>2 la central de operaciones informa al anfitrión de la plaza para validar la novedad al interior de la marca<br>3 activar protocolo de emergencia en caso de incendio, en caso de falsa alarma, omitir este punto<br>4 Cerrar la novedad y normalizar el equipo/reiniciar el panel (Central de operaciones o coordinador de automatización)<br>5 Si no puede normalizar el equipo reportar al contratista encargado para que pueda brindar solución (IFD)."],
+        ["MARCA", "MANTENIMIENTO", "ELECTRICO", "FALLA EN LA RED ELECTRICA EN EL LOCAL", "AUSENCIA TOTAL DE ENERGIA", "1 Realizar la identificación de nomenclatura del local y generar la validación de la misma en subestación.<br>2 Validar protección eléctrica del local afectado en cuanto a armario de medidores y restablecerla en caso de encontrarla disparada.<br>3 Verificar con pinza amperimétrica voltajes aguas abajo de protección eléctrica.<br>4 Validar tablero de distribución eléctrica al interior del local verificando protección eléctrica principal.<br>5 Restablecer la protección eléctrica principal en caso de encontrarla disparada."],
+        ["MARCA", "MANTENIMIENTO", "ELECTRICO", "FALLA EN LA RED ELECTRICA EN EL LOCAL", "SOBRECALENTAMIENTO DE CABLES", "1 Realizar la identificación de nomenclatura del local y generar la validación de la misma en subestación.<br>2 Realizar retorqueo en breaker principal del local y realizar inspección visual en caso de detectar cables quemados o bornes derretidos.<br>3 Realizar inspección visual en transferencia y medidor del local.<br>4 Revisar balances de corriente para identificar si esta es la causa del calentamiento por algún desequilibrado/ciclotrónico."],
+        ["MARCA", "MANTENIMIENTO", "ELECTRICO", "FALLA EN LA RED ELECTRICA EN EL LOCAL", "DAÑO DE EQUIPOS ELECTRICOS POR MICROCORTE", "1 Informe de la central para el apoyo de mantenimiento para evaluar la fuente de la novedad eléctrica.<br>2 Confirmar si es una afectación externa del operador de red o interna por algún fallo de parte del local o del centro comercial.<br>3 De acuerdo con el nivel de afectación se definen las acciones a realizar y se asegura el microcorte de energía o falla parcial tanto en locales como en zona común.<br>4 En caso de que las fallas sean por causas de distribuidor de red se realizará el llamado y seguimiento a la línea de emergencias del operador distribuidor de red para entender la causa del daño.<br>5 En caso de ser una falla interna se revisará si se puede solucionar con personal interno o se requiere proveedor de mantenimiento eléctrico del centro comercial."],
+        ["MARCA", "MANTENIMIENTO", "ELECTRICO", "CORTE DE ENERGIA POR EL OPERADOR DE RED", "FALLO EN SUMINISTRO PRINCIPAL", "1 Una vez se presente el evento se deberá esperar un máximo de 90 segundos en donde las transferencias eléctricas deberán operarse manera automática generando los traslados de carga eléctrica para las zonas comerciales desde las plantas de energía de estas. Validar posteriormente que todas y cada una de las zonas tanto en comercio como zona común este operativa.<br>2 Si transcurridos los 90 segundos no se restablece el suministro eléctrico, se deberá ingresar de forma inmediata al cuarto de transferencias de alimentación para verificar la falla que mantiene la ausencia de energía y corregir el bloqueo de transferencia dando un reinicio en el sistema de control.<br>3 Se deberá a su vez generar radicado con llamado y reporte a Enel X por medio de Central de Operaciones y programar cuadrilla de inspección del operador de red para que asista la situación en la zona."],
+        ["MARCA", "MANTENIMIENTO", "ELECTRICO", "CORTE DE ENERGIA POR EL OPERADOR DE RED", "MANTENIMIENTO PROGRAMADO POR EL OPERADOR", "1 Regularmente la maniobra de apagado por mantenimiento programado es previamente informada y organizada en su logística para proceder por lo cual una vez se presume iniciar con el mismo se brinda comunicación con los detalles de fechas, horas y zonas.<br>2 Una vez es de inicio a la maniobra programada, el área de mantenimiento informa con una antelación de 5 minutos a las partes operativas para generar los alistamientos técnicos del casco.<br>3 Se deberán validar traslados de carga eléctrica a plantas generadoras sin novedades y que todas y cada una de las zonas comerciales y comunes se encuentren respaldadas (si la maniobra lo permite).<br>4 En caso tal de que la maniobra sea suspendida o reprogramada será informada a las partes informadas."],
+        ["MARCA", "MANTENIMIENTO", "HIDRAULICO", "RUPTURA O FALLA EN TUBERIAS DE SERVIDUMBRE", "TUBERIAS DE AGUAS LLUVIAS, SANITARIAS", "1 Identificar punto exacto de falla.<br>2 Delimitar zona y evitar elementos sensibles.<br>3 Acoplar la mayor cantidad de elementos sensibles y dirigir el agua o líquidos a pozos y/o cuartos de bombas.<br>4 Sacar listado de materiales y programar arreglo lo antes posible."],
+        ["MARCA", "MANTENIMIENTO", "HIDRAULICO", "RUPTURA O FALLA EN TUBERIAS DE SERVIDUMBRE", "RED DE AGUA POTABLE LOCALES", "1 Identificar punto exacto de falla.<br>2 Identificar la zona afectada en los pisos de la plaza.<br>3 Cerrar válvula de control correspondiente para controlar fuga.<br>4 Informar a las marcas correspondientes, novedad presentada y dar un tiempo estimado.<br>5 Sacar listado de materiales y generar arreglo lo antes posible."],
+        ["MARCA", "MANTENIMIENTO", "HIDRAULICO", "FUGA DE GAS", "FUGA DE GAS DENTRO DE LA MARCA", "1 Con los respectivos EPP, medidor de gas identificar punto de fuga.<br>2 Si la fuga es parcial, el personal de mantenimiento podrá indicar las acciones para controlarla. Si la fuga es total, se suspenderá completamente el servicio de gas.<br>3 En caso tal de que la fuga no se pueda controlar con los registros internos del local, se deberá suspender el servicio desde medidor principal.<br>4 Informar a la marca y activar a VANTI según corresponda."],
+        ["MARCA", "MANTENIMIENTO", "HIDRAULICO", "FUGA DE GAS", "FUGA DE GAS EN NICHO DE MEDIDORES", "1 Informar y activar de inmediato a VANTI.<br>2 Con los respectivos EPP, medidor de gas identificar punto de fuga.<br>3 Cerrar si se hace necesario el regulador de la zona afectada.<br>4 Avisar a las marcas que pueden verse afectadas.<br>5 Señalizar zona."],
+        ["MARCA", "MANTENIMIENTO", "HIDRAULICO", "INCENDIO", "FUEGO INCIPIENTE", "1 Informar a todo mantenimiento para que el personal más cercano a la marca se dirija de inmediato.<br>2 Tomar extintores cercanos y dirigirse a la marca.<br>3 Evacuar a todo el personal de la marca y que solo quede el personal capacitado para controlar el fuego incipiente.<br>4 Cerrar registro principal de gas desde medidores o válvula principal.<br>5 Accionar los extintores según la clase de fuego correspondiente.<br>6 Si el fuego está controlado, evaluar los daños y levantar el informe.<br>7 Si el fuego se sale de control, llamar inmediatamente a los bomberos.<br>8 Evacuar marcas aledañas."],
+        ["MARCA", "MANTENIMIENTO", "HIDRAULICO", "CORTE DE AGUA POR LA EMPRESA DE ACUEDUCTO", "SUSPENSION DEL SERVICIO POR FALTA DE PAGO", "1 Informar a mantenimiento.<br>2 Registrar el ingreso del personal de acueducto en el control de portería.<br>3 Enviar registro a central de locales con corte de agua.<br>4 Con el apoyo de personal de seguridad informar a las marcas de la visita de acueducto.<br>5 Si las marcas tienen comprobante de pago hacerlo llegar al sitio donde se encuentre el acueducto antes de cortar el suministro.<br>6 En caso de corte se debe informar al personal correspondiente y serán afectadas las marcas.<br>7 En caso de marcas para la respectiva retroalimentación a las marcas afectadas."],
+        ["MARCA", "MANTENIMIENTO", "HIDRAULICO", "TAPONAMIENTO DE TUBERIAS SANITARIAS", "TAPONAMIENTO CON AFECTACION A UNICA MARCA", "1 Pedir soportes de último sondeo realizado según reglamento sanitario.<br>2 Identificar colector o registro y verificar que esté libre.<br>3 La marca es responsable del mantenimiento interno de sus instalaciones, pero si la novedad se presenta con afectación en la misma marca, proceder a sondear.<br>4 La marca debe dar autorización previa para actividades para evitar contaminación cruzada.<br>5 Dejar soportes y formato de novedad de manera formal."],
+        ["MARCA", "MANTENIMIENTO", "CIVIL", "FILTRACIONES POR PLACA", "FILTRACION DE PLACA CON AFECTACION EN INFRAESTRUCTURA Y EQUIPOS DE ZONA COMUN", "1 VERIFICACION DE ZONA AFECTADA.<br>2 IDENTIFICACION DE FILTRACION.<br>3 CURADO Y SELLADO DE FILTRACION.<br>4 REPARACION EN INFRAESTRUCTURA AFECTADA.<br>5 EN CASO DE QUE SE GENERE AFECTACIÓN EN MERCANCÍA Y MOBILIARIO, SE DEBE DILIGENCIAR UN FORMATO DE NOVEDADES CON EL COORDINADOR DE OPERACIONES.<br>6 EN CASO DE REQUERIRSE, BRINDAR APOYO CON SECADO Y LIMPIEZA CON PERSONAL DE ASEO DEL CENTRO COMERCIAL."],
+        ["MARCA", "MANTENIMIENTO", "CIVIL", "FILTRACIONES POR PLACA", "FILTRACION DE PLACA SIN AFECTACION DE INFRAESTRUCTURA Y EQUIPOS DE ZONA PRIVADA", "1 IDENTIFICACION DE LA MARCA CAUSANTE DE LA FILTRACION.<br>2 SE REALIZA IDENTIFICACION DE LA FUENTE DE AGUA.<br>3 SE REALIZA REPARACION DENTRO DE LA MARCA QUE ESTA GENERANDO LA NOVEDAD.<br>4 EN CASO DE QUE SE GENERE AFECTACIÓN EN MERCANCÍA Y MOBILIARIO, SE DEBE DILIGENCIAR UN FORMATO DE NOVEDADES CON EL COORDINADOR DE OPERACIONES.<br>5 EN CASO DE REQUERIRSE SE BRINDARA APOYO CON SECADO Y LIMPIEZA CON PERSONAL DE ASEO DEL CENTRO COMERCIAL."],
+        ["MARCA", "MANTENIMIENTO", "CIVIL", "RIESGO DE CAIDAS DE ELEMENTOS Y/O FALLAS ESTRUCTURALES Y NO ESTRUCTURALES", "RIESGO DE CAIDA POR FALLAS ESTRUCTURALES", "1 INSPECCION DE AREA CON AFECTACION.<br>2 SEÑALIZACION Y/O DEMARCACION DE AREA.<br>3 VIABILIZAR POSIBLE INGRESO A ZONA BAJO PARAMETROS DE SEGURIDAD.<br>4 VERIFICAR EL ALCANCE TÉCNICO MEDIANTE INSPECCIÓN VISUAL Y, SI SE REQUIERE, CONTACTAR A UN ESPECIALISTA ESTRUCTURAL.<br>5 MITIGAR Y CONTROLAR RIESGOS DEL MAS IMPORTANTE AL MENOS IMPORTANTE.<br>6 DIVULGAR CONFIRMACION DE APERTURA DE ZONA CON NOVEDAD CUANDO SE TENGA UN DIAGNOSTICO SEGURO DEL AREA AFECTADA."],
+        ["MARCA", "MANTENIMIENTO", "CIVIL", "RIESGO DE CAIDAS DE ELEMENTOS Y/O FALLAS ESTRUCTURALES Y NO ESTRUCTURALES", "DESNIVELES SIN SEÑALIZACION", "1 IDENTIFICACION DE AREA.<br>2 SEÑALIZACION Y AVISO AL DISPOSITIVO DE MANTENIMIENTO DE TURNO.<br>3 ORGANIZAR Y EJECUTAR PERMISO DE TRABAJO PARA EVITAR RIESGOS.<br>4 INFORMAR QUE EL AREA CUENTA CON LA SEGURIDAD ADECUADA PARA SU TRANSITO."],
+        ["MARCA", "MANTENIMIENTO", "CIVIL", "FALLA EN REJAS Y PUERTAS DE INGRESO A LA MARCA", "CERRADURAS DEFECTUOSAS", "1 INSPECCION DE DAÑO.<br>2 VALIDAR OPCIONES DE AJUSTE Y/O ARREGLO E INFORMARLOS A LA MARCA.<br>3 EL PERSONAL DE MANTENIMIENTO PODRÁ EJECUTAR EL AJUSTE O ARREGLO ÚNICAMENTE CON AUTORIZACIÓN PREVIA."],
+        ["ZONA COMUN", "IIT", "AUTOMATIZACION", "ALARMA PRIORITARIA PANEL", "ESTACIONES MANUALES ACTIVAS", "1 Identificación de la novedad por parte de la central de operaciones.<br>2 La central de operaciones informará al anfitrión de la plaza para validar la novedad.<br>3 Dependiendo de la estación, se debe atender la emergencia.<br>4 Cerrar la novedad y normalizar el equipo (Coordinador de operaciones o coordinador de automatización).<br>5 Si no puede normalizar el equipo reportar al contratista encargado para que pueda brindar solución (IFD)."],
+        ["ZONA COMUN", "IIT", "AUTOMATIZACION", "RGB", "FALLA EN ILUMINACION RGB, SECTORES CON COLORES DISTORSIONADOS", "1 Verificar con anfitrión en sitio si hay evento en zona del conjunto.<br>2 Reiniciar equipo o programar el equipo (Coordinador de operaciones).<br>3 Subir ticket y notificar al coordinador de automatización."],
+        ["ZONA COMUN", "IIT", "AUTOMATIZACION", "SISTEMA DE CCTV", "CAMARAS INOPERATIVAS", "1 Reportar novedad a la central de operaciones.<br>2 La central hace el respectivo reporte al coordinador de automatización.<br>3 Si no se puede solucionar reportar al contratista encargado (IFD)."],
+        ["ZONA COMUN", "IIT", "AUTOMATIZACION", "PUNTOS DE PAGO", "TOTEMS DE PAGO TARJETAS ATASCADAS", "1 Informar a la central de estacionamiento.<br>2 La central hace el reporte con la G4S, el coordinador de automatización y operaciones.<br>3 El coordinador de operaciones calma el sitio.<br>4 La central de estacionamiento o el coordinador de automatización se comunica con el inhouse para solucionar el atasco."],
+        ["ZONA COMUN", "IIT", "AUTOMATIZACION", "DETECCION DE INCENDIO", "SENSORES DE HUMO O TEMPERATURA DISPARAN FALSAS ALARMAS", "1 Identificación de la novedad por parte de la central de operaciones.<br>2 La central de operaciones informará al anfitrión de la plaza para validar la novedad.<br>3 Cerrar la novedad y normalizar el equipo (Central de operaciones o coordinador de automatización).<br>4 Si no puede normalizar el equipo reportar al contratista encargado para que pueda brindar solución (IFD)."],
+        ["ZONA COMUN", "IIT", "AUTOMATIZACION", "SONIDO", "ALTAVOCES DANADOS", "1 Se informa a la central de operaciones para verificar el funcionamiento.<br>2 La central de operaciones verifica y corrige.<br>3 Si la central no puede solucionar se notifica al coordinador de automatización.<br>4 Si el coordinador de automatización no puede solucionar debe elevar el ticket al contratista encargado para que pueda brindar solución."],
+        ["ZONA COMUN", "IIT", "AUTOMATIZACION", "TOTEMS\"ENCUENTRA A TU VEHICULO\"", "PANTALLA TACTIL NO RESPONDE", "1 Informar a la central de estacionamiento.<br>2 La central hace el reporte con el coordinador de automatización.<br>3 El coordinador se comunica con el inhouse, el horario es de 10:30 a 7:00 (Egobiai)."],
+        ["ZONA COMUN", "IIT", "AUTOMATIZACION", "TOTEMS\"ENCUENTRA A TU VEHICULO\"", "TOTEMS APAGADOS O FUERA DE APLICACION", "1 Informar a la central de estacionamiento.<br>2 La central hace el reporte con el coordinador de automatización.<br>3 El coordinador se comunica con el inhouse, el horario es de 10:30 a 7:00 (Egobiai)."],
+        ["ZONA COMUN", "IIT", "AUTOMATIZACION", "VALIDADORAS DE ESTACIONAMIENTO", "validadora no enciende", "1 Informar a la central de estacionamiento.<br>2 La central hace el reporte con el coordinador de automatización.<br>3 El coordinador se comunica con el inhouse, el horario es de 10:30 a 7:00 (Egobiai)."],
+        ["ZONA COMUN", "IIT", "TECNOLOGIA", "SWITCHES DE RED", "LENTITUD EN LA RED POSIBLE SOBRECALENTAMIENTO DEL EQUIPO", "1 Reportar novedad a la central de operaciones.<br>2 La central reporta al coordinador de tecnología.<br>3 El coordinador evalúa si existe falla en la red o temperatura del cuarto técnico.<br>4 Si el coordinador de tecnología evalúa que es por temperatura del cuarto técnico reporta a mantenimiento para que revise el sistema de aire.<br>5 Si el coordinador de tecnología evalúa que es falla del equipo reporta al contratista encargado para que cierre la falla."],
+        ["ZONA COMUN", "IIT", "TECNOLOGIA", "SWITCHES DE RED", "RUIDO EN VENTILADORES O POSIBLE OBSTRUIDOS", "1 Reportar novedad a la central de operaciones.<br>2 La central reporta al coordinador de tecnología.<br>3 El coordinador evalúa si existe falla en la red o temperatura del equipo.<br>4 Si el coordinador de tecnología evalúa que es por temperatura del cuarto técnico reporta a mantenimiento para que revise el sistema de aire.<br>5 Si el coordinador de tecnología evalúa que es falla del equipo reporta al contratista encargado para que cierre la falla."],
+        ["ZONA COMUN", "IIT", "TECNOLOGIA", "DATACENTER", "TEMPERATURA CRITICA EN RACKS SERVIDORES", "1 Reportar novedad a la central de operaciones.<br>2 La central reporta al coordinador de tecnología.<br>3 El coordinador evalúa si existe falla en la red o temperatura del equipo.<br>4 Si el coordinador de tecnología evalúa que es por temperatura del cuarto técnico reporta a mantenimiento para que revise el sistema de aire.<br>5 Si el coordinador de tecnología evalúa que es falla del equipo reporta al contratista encargado para que cierre la falla."],
+        ["ZONA COMUN", "IIT", "INFORMATICA", "PLATAFORMA MANTUM", "CAIDA DEL APLICATIVO", "1 Reportar a la central de operaciones para que confirme si desde sus equipos presenta la falla.<br>2 Si la falla persiste, reportarla de inmediato al coordinador de informática.<br>3 El coordinador de informática evalúa si el aplicativo está reportando fallas.<br>4 Si el contratista del aplicativo reporta que la falla puede tener un tiempo mayor a 20 min para resolver, el coordinador de informática debe informar a los líderes operativos sobre la contingencia.<br>5 Mientras la contingencia se debe suspender temporalmente los registros en Mantum; utilizar el plan alterno definido (registro manual, plantilla o Excel).<br>6 Si la falla resuelve en tiempo record, el coordinador de informática debe verificar que la falla fue resuelta y deberá reportarla a la central y a los demás procesos para continuar la operación."],
+        ["ZONA COMUN", "IIT", "INFORMATICA", "PLATAFORMA ADCI", "ERROR DEL SERVIDOR", "1 Reportar de inmediato al coordinador de informática.<br>2 El coordinador de informática evalúa la falla y reporta al contratista del aplicativo.<br>3 El contratista del aplicativo reporta que la falla puede tener un tiempo mayor a 20 min para resolver el coordinador de informática.<br>4 Si el contratista del aplicativo reporta que la falla puede tener un tiempo mayor a 20 min para resolver el coordinador de informática debe informar a los líderes operativos sobre la contingencia.<br>5 Si la falla se resuelve el coordinador de informática debe verificar que la falla fue resuelta y deberá reportarla a los procesos para continuar la operación."],
+        ["ZONA COMUN", "IIT", "INFORMATICA", "LICENCIAS DE CORREO", "LICENCIAS EXPIRADAS", "1 Validar qué licencia expiró (Office 365, Azure, Power BI, antivirus, Windows 11).<br>2 Reportar al coordinador de informática.<br>3 El coordinador asigna o renueva la licencia según el producto; si no hay disponibilidad, gestiona con Compras."],
+        ["ZONA COMUN", "IIT", "INFORMATICA", "LICENCIAS DE CORREO", "FALTA DE LICENCIAS", "1 Validar qué el error corresponde a falta de licencia.<br>2 Reportar al coordinador de informática con evidencia.<br>3 El coordinador valida o solicita compra de licencias adicionales."],
+        ["ZONA COMUN", "IIT", "INFORMATICA", "SERVIDORES EN LA NUBE", "ALMACENAMIENTO LLENO", "1 Verificar qué recurso del servidor está lleno.<br>2 Reportar al coordinador de informática con evidencia.<br>3 Liberar espacio, ampliar o optimizar almacenamiento según la causa."],
+        ["ZONA COMUN", "IIT", "INFORMATICA", "ANTIVIRUS", "ACTUALIZACION FALLIDA EN ESTACIONES DE TRABAJO", "1 Verificar conexión a internet y estado del agente ESET.<br>2 Reportar al coordinador de informática.<br>3 El coordinador sincroniza desde ESET HUB, repara el agente o actualiza la política."],
+        ["ESTACIONAMIENTO", "IIT", "AUTOMATIZACION", "SISTEMA DE SALIDA", "SISTEMA SUSPENDIDO", "1 Reportar novedad a la central de operaciones.<br>2 La central hace el respectivo reporte al coordinador de automatización e ingeniero inhouse.<br>3 La novedad será atendida por el inhouse."],
+        ["ESTACIONAMIENTO", "IIT", "AUTOMATIZACION", "SISTEMA DE SALIDA", "CAIDA PAGINA DE LA DIAN", "1 Reportar novedad a la central de operaciones.<br>2 La central hace el respectivo reporte al coordinador de automatización e ingeniero inhouse.<br>3 La novedad será atendida por el inhouse y mesa de ayuda.<br>4 Si la novedad es dura más de 4 horas, enviar validadora salida 185.<br>5 Tener en cuenta hora de inicio, enviar validadora salida 185.<br>6 Definir con central y coordinador de operaciones redirigir a los visitantes por la 185 para aplicar el convenio.<br>7 Validar conteo hasta que se restablezca el servicio de la DIAN.<br>8 Luego de restablecido el servicio tener en cuenta hora de finalización de la contingencia."],
+        ["MARCA", "IIT", "AUTOMATIZACION", "PARQUEADERO PARA MARCA", "SOLICITUD DE PARQUEADERO PARA MARCA", "1 Informar al funcionario sobre los códigos QR (formulario de solicitudes) en la administración y oficina de estacionamiento.<br>2 El coordinador evalúa la disponibilidad del cupo.<br>3 Si la marca cuenta con disponibilidad, el coordinador de automatización crea el cupo para el funcionamiento.<br>4 Si la marca cuenta con disponibilidad, el coordinador de automatización crea el cupo para el funcionamiento."],
+        ["ZONA COMUN", "IIT", "AUTOMATIZACION", "PUERTAS DE EMERGENCIAS", "PUERTA EN APERTURA", "1 Identificación de la novedad por parte de la central de operaciones.<br>2 La central de operaciones informará al anfitrión de la plaza para validar la novedad.<br>3 Activar el protocolo de emergencia en caso de alarma real. Si se confirma que es una falsa alarma, omitir este punto.<br>4 Cerrar la novedad y normalizar el equipo/reiniciar el panel (Central de operaciones o coordinador de automatización).<br>5 Si no puede normalizar el equipo reportar al contratista encargado para que pueda brindar solución (IFD)."],
+        ["ZONA COMUN", "IIT", "AUTOMATIZACION", "PUERTAS DE EMERGENCIAS", "PUERTA NO REPORTA", "1 Identificación de la novedad por parte de la central de operaciones.<br>2 La central de operaciones informará al anfitrión de la plaza para validar la novedad.<br>3 normalizar la puerta reiniciar el panel verificar estado.<br>4 Si no puede normalizar el equipo reportar al contratista encargado para que pueda brindar solución (IFD)."],
+        ["ZONA COMUN", "IIT", "AUTOMATIZACION", "CONTROL DE ACCESO", "NO LEE LA HUELLA CORRECTAMENTE", "1 Informar al coordinador de automatización.<br>2 El coordinador evalúa la falla y corrige."]
     ];
 
     const sinonimos = {
@@ -552,7 +594,12 @@
         "piso mojado": "CONDICIONES INSEGURAS", "obstaculo evacuacion": "CONDICIONES INSEGURAS",
         // FALLAS ELECTRICAS
         "falla electrica": "FALLA EN LA RED ELECTRICA EN EL LOCAL", "sin luz": "FALLA EN LA RED ELECTRICA EN EL LOCAL",
+        "ausencia de energia": "AUSENCIA TOTAL DE ENERGIA", "apagado total": "AUSENCIA TOTAL DE ENERGIA",
+        "sobrecalentamiento": "SOBRECALENTAMIENTO DE CABLES", "cables calientes": "SOBRECALENTAMIENTO DE CABLES",
+        "microcorte": "DAÑO DE EQUIPOS ELECTRICOS POR MICROCORTE", "equipo dañado": "DAÑO DE EQUIPOS ELECTRICOS POR MICROCORTE",
         "apagon": "CORTE DE ENERGIA POR EL OPERADOR DE RED", "corte energia": "CORTE DE ENERGIA POR EL OPERADOR DE RED",
+        "fallo suministro": "CORTE DE ENERGIA POR EL OPERADOR DE RED", "suministro principal": "CORTE DE ENERGIA POR EL OPERADOR DE RED",
+        "mantenimiento operador": "CORTE DE ENERGIA POR EL OPERADOR DE RED", "mantenimiento programado": "CORTE DE ENERGIA POR EL OPERADOR DE RED",
         "ups": "FALLA EN UPS DE CENTRAL OPERACIONES Y DATACENTER",
         "planta electrica": "FALLA EN ARRANQUE DE PLANTAS ELECTRICAS", "generador": "FALLA EN ARRANQUE DE PLANTAS ELECTRICAS",
         "acpm": "ABASTECIMIENTO INSUFICIENTE DE ACPM PARA LAS PLANTAS ELECTRICAS",
@@ -560,11 +607,19 @@
         "transferencia electrica": "BLOQUEO DE TRANSFERENCIAS ELECTRICAS",
         // HIDRAULICO / GAS
         "tuberia": "RUPTURA O FALLA EN TUBERIAS", "inundacion": "RUPTURA O FALLA EN TUBERIAS", "fuga agua": "RUPTURA O FALLA EN TUBERIAS",
+        "tuberia llovias": "RUPTURA O FALLA EN TUBERIAS DE SERVIDUMBRE", "tuberia sanitaria": "RUPTURA O FALLA EN TUBERIAS DE SERVIDUMBRE",
+        "aguas lluvias": "RUPTURA O FALLA EN TUBERIAS DE SERVIDUMBRE", "fuga sanitaria": "RUPTURA O FALLA EN TUBERIAS DE SERVIDUMBRE",
         "gas": "FUGA DE GAS", "fuga gas": "FUGA DE GAS", "olor gas": "FUGA DE GAS",
+        "fuga dentro de la marca": "FUGA DE GAS", "fuga nicho medidores": "FUGA DE GAS",
+        "agua potable": "RED DE AGUA POTABLE LOCALES", "fuga de agua": "RED DE AGUA POTABLE LOCALES",
+        "corte acueducto": "CORTE DE AGUA POR LA EMPRESA DE ACUEDUCTO", "falta de pago agua": "CORTE DE AGUA POR LA EMPRESA DE ACUEDUCTO",
+        "taponamiento": "TAPONAMIENTO DE TUBERIAS SANITARIAS", "destape sanitario": "TAPONAMIENTO DE TUBERIAS SANITARIAS",
+        "fuego incipiente": "INCENDIO", "incendio incipiente": "INCENDIO", "fuego": "INCENDIO",
         "corte gas": "CORTE DE GAS POR COMERCIALIZADOR DE GAS", "vanti": "CORTE DE GAS POR COMERCIALIZADOR DE GAS",
         "suspension gas": "CORTE DE GAS POR COMERCIALIZADOR DE GAS", "comercializador gas": "CORTE DE GAS POR COMERCIALIZADOR DE GAS",
         // CIVIL
         "filtracion": "FILTRACIONES POR PLACA", "goteras": "FILTRACIONES POR PLACA", "humedad": "FILTRACIONES POR PLACA",
+        "filtracion zona comun": "FILTRACIONES POR PLACA", "filtracion zona privada": "FILTRACIONES POR PLACA",
         "placa": "FILTRACIONES POR PLACA", "falla estructural": "RIESGO DE CAIDAS DE ELEMENTOS Y/O FALLAS ESTRUCTURALES Y NO ESTRUCTURALES",
         "falla no estructural": "RIESGO DE CAIDAS DE ELEMENTOS Y/O FALLAS ESTRUCTURALES Y NO ESTRUCTURALES",
         "riesgo caida": "RIESGO DE CAIDAS DE ELEMENTOS Y/O FALLAS ESTRUCTURALES Y NO ESTRUCTURALES",
@@ -578,24 +633,34 @@
         "luces": "FALLA EN ILUMINACION MALL", "iluminacion": "FALLA EN ILUMINACION MALL",
         "luces sotano": "FALLA EN ILUMINACION DE SOTANOS",
         // IIT / AUTOMATIZACION
+        "estacion manual": "ALARMA PRIORITARIA PANEL", "estaciones manuales": "ALARMA PRIORITARIA PANEL",
+        "rgb distorsionado": "RGB", "iluminacion rgb dañada": "RGB",
+        "camaras inoperativas": "SISTEMA DE CCTV", "camara fuera de servicio": "SISTEMA DE CCTV",
+        "tarjeta atascada": "PUNTOS DE PAGO", "totem pago atascado": "PUNTOS DE PAGO",
+        "alarma falsa": "DETECCION DE INCENDIO", "sensor disparado": "DETECCION DE INCENDIO",
+        "altavoz dañado": "SONIDO", "parlante dañado": "SONIDO",
         "camara": "SISTEMA DE CCTV", "cctv": "SISTEMA DE CCTV", "vigilancia": "SISTEMA DE CCTV",
         "alarma": "ALARMA PRIORITARIA PANEL", "sensor humo": "ALARMA PRIORITARIA PANEL", "sensor termico": "ALARMA PRIORITARIA PANEL",
         "altavoz": "SONIDO", "parlante": "SONIDO",
         "totem pago": "PUNTOS DE PAGO", "tarjeta atascada": "PUNTOS DE PAGO",
         "totem vehiculo": "TOTEMS\"ENCUENTRA A TU VEHICULO\"", "encuentra vehiculo": "TOTEMS\"ENCUENTRA A TU VEHICULO\"",
-        "validadora": "VALIDADORAS DE ESTACIONAMIENTO",
+        "pantalla tactil": "TOTEMS\"ENCUENTRA A TU VEHICULO\"", "totem apagado": "TOTEMS\"ENCUENTRA A TU VEHICULO\"",
+        "validadora": "VALIDADORAS DE ESTACIONAMIENTO", "validadora no enciende": "VALIDADORAS DE ESTACIONAMIENTO",
         "puerta emergencia": "PUERTAS DE EMERGENCIAS", "puerta": "PUERTAS DE EMERGENCIAS",
-        "huella": "CONTROL DE ACCESO", "control acceso": "CONTROL DE ACCESO",
+        "huella": "CONTROL DE ACCESO", "control acceso": "CONTROL DE ACCESO", "huella no lee": "CONTROL DE ACCESO", "lector huella falla": "CONTROL DE ACCESO",
         "rgb": "RGB", "iluminacion rgb": "RGB",
-        "sistema salida": "SISTEMA DE SALIDA", "dian": "SISTEMA DE SALIDA",
-        "parqueadero marca": "PARQUEADERO PARA MARCA",
+        "sistema salida": "SISTEMA DE SALIDA", "dian": "SISTEMA DE SALIDA", "pagina dian caida": "SISTEMA DE SALIDA", "sistema suspendido": "SISTEMA DE SALIDA",
+        "parqueadero marca": "PARQUEADERO PARA MARCA", "solicitud parqueadero": "PARQUEADERO PARA MARCA",
+        "puerta no reporta": "PUERTAS DE EMERGENCIAS", "puerta en apertura": "PUERTAS DE EMERGENCIAS",
         // IIT / TECNOLOGIA E INFORMATICA
         "switch": "SWITCHES DE RED", "red caida": "SWITCHES DE RED",
-        "mantum": "PLATAFORMA MANTUM", "plataforma caida": "PLATAFORMA MANTUM",
-        "adci": "PLATAFORMA ADCI",
-        "licencia": "LICENCIAS DE CORREO", "office": "LICENCIAS DE CORREO",
-        "servidor": "SERVIDORES EN LA NUBE", "azure": "SERVIDORES EN LA NUBE",
-        "antivirus": "ANTIVIRUS", "virus": "ANTIVIRUS", "eset": "ANTIVIRUS",
+        "lentitud red": "SWITCHES DE RED", "ventilador ruidoso": "SWITCHES DE RED", "sobrecalentamiento equipo": "SWITCHES DE RED",
+        "temperatura datacenter": "DATACENTER", "rack caliente": "DATACENTER",
+        "mantum": "PLATAFORMA MANTUM", "plataforma caida": "PLATAFORMA MANTUM", "aplicativo mantum": "PLATAFORMA MANTUM",
+        "adci": "PLATAFORMA ADCI", "error servidor adci": "PLATAFORMA ADCI",
+        "licencia": "LICENCIAS DE CORREO", "office": "LICENCIAS DE CORREO", "licencia expirada": "LICENCIAS DE CORREO", "sin licencia": "LICENCIAS DE CORREO",
+        "servidor": "SERVIDORES EN LA NUBE", "azure": "SERVIDORES EN LA NUBE", "almacenamiento lleno": "SERVIDORES EN LA NUBE",
+        "antivirus": "ANTIVIRUS", "virus": "ANTIVIRUS", "eset": "ANTIVIRUS", "actualizacion antivirus": "ANTIVIRUS",
         // PERIMETRO
         "plaga": "Presencia de plagas", "cucaracha": "Presencia de plagas", "rata": "Presencia de plagas",
         "adoquin": "DESPRENDIMIENTOS DE ADOQUINES", "adoquines": "DESPRENDIMIENTOS DE ADOQUINES",
@@ -751,6 +816,27 @@
         if (!texto) return texto;
 
         const correcciones = [
+            [/\bacuarto\b/gi, 'a un cuarto'],
+            [/\bdandole\b/gi, 'dándole'],
+            [/\befectuar la placa que persiste con la falta de energía eléctrica\b/gi, 'corregir la condición que mantiene la falta de energía eléctrica'],
+            [/\bplaza pisosa\b/gi, 'pisos de la plaza'],
+            [/\bse puede usar el contorno en caso de que se haga la fuga sea total\b/gi, 'se puede mantener el suministro si la fuga es parcial; si la fuga es total, se suspenderá'],
+            [/\bsegún al clase de fuego que corresponda\b/gi, 'según la clase de fuego correspondiente'],
+            [/\bse salen del control\b/gi, 'se sale de control'],
+            [/\bpisosa\b/gi, 'pisos'],
+            [/\bacuducto\b/gi, 'acueducto'],
+            [/\bpersonal 1\b/gi, 'portería uno'],
+            [/\balance\b/gi, 'alcance'],
+            [/\balance tecnico\b/gi, 'alcance técnico'],
+            [/\bdebrindar\b/gi, 'de brindar'],
+            [/\boperario\b/gi, 'operador'],
+            [/\bmenoi?r\b/gi, 'menor'],
+            [/\bciclotrónico\b/gi, 'ciclotrónico'],
+            [/\bciclotronico\b/gi, 'ciclotrónico'],
+            [/\balistamientos técnicos del casco\b/gi, 'alistamientos técnicos del personal operativo'],
+            [/\btrascurridos\b/gi, 'transcurridos'],
+            [/\befectuado\b/gi, 'realizado'],
+            [/\brestablesca\b/gi, 'restablezca'],
             [/\bobsenos\b/gi, 'obscenos'],
             [/\bobseno\b/gi, 'obsceno'],
             [/\bextorcion\b/gi, 'extorsión'],
@@ -774,6 +860,22 @@
             [/\bpolicia\b/gi, 'policía'],
             [/\blinea\b/gi, 'línea'],
             [/\barea\b/gi, 'área'],
+            [/\btransito\b/gi, 'tránsito'],
+            [/\bsenalizacion\b/gi, 'señalización'],
+            [/\bafectacion\b/gi, 'afectación'],
+            [/\bverificacion\b/gi, 'verificación'],
+            [/\bidentificacion\b/gi, 'identificación'],
+            [/\breparacion\b/gi, 'reparación'],
+            [/\bdiligenciar\b/gi, 'diligenciar'],
+            [/\bdeligenciar\b/gi, 'diligenciar'],
+            [/\bdebrindar\b/gi, 'brindar'],
+            [/\bmenoi?r\b/gi, 'menor'],
+            [/\bsuspension\b/gi, 'suspensión'],
+            [/\btaponamiento\b/gi, 'taponamiento'],
+            [/\bacuerdo con el\b/gi, 'de acuerdo con'],
+            [/\bfalsa alarme\b/gi, 'falsa alarma'],
+            [/\bse salen del control\b/gi, 'se sale de control'],
+            [/\btiempo record\b/gi, 'tiempo récord'],
             [/\bnoveda\b/gi, 'novedad']
         ];
 
@@ -782,7 +884,7 @@
             salida = salida.replace(regex, reemplazo);
         });
 
-        return salida;
+        return salida.toUpperCase();
     }
 
     function normalizarFormatoPaso(texto) {
